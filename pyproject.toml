@@ -4,11 +4,10 @@ requires = ["setuptools>=61"]          # builder, installed in an isolated env
 build-backend = "setuptools.build_meta" # object pip calls to build the wheel
 
 
-# Project metadata + runtime dependencies.
 [project]
 name = "gb-web"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.1.1"
+description = "Personal FastAPI web boilerplate — a starter template web projects."
 readme = "README.md"
 requires-python = ">=3.14"              # min Python; must match CI/Docker
 dependencies = [
