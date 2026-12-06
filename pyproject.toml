@@ -20,6 +20,12 @@ dependencies = [
 dev = ["pytest"]
 
 
+# Which packages to install. `routers` is the only top-level package here;
+# naming it explicitly resolves the flat-layout ambiguity with `tests`.
+[tool.setuptools.packages.find]
+include = ["routers*"]
+
+
 # pytest config: where to look for tests.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
