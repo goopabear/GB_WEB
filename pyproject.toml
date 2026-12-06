@@ -1,22 +1,26 @@
+# How to build the package (PEP 517/518); isolated build-time tools only.
 [build-system]
-requires = ["setuptools>=61"]
-build-backend = "setuptools.build_meta"
+requires = ["setuptools>=61"]          # builder, installed in an isolated env
+build-backend = "setuptools.build_meta" # object pip calls to build the wheel
 
 
+# Project metadata + runtime dependencies.
 [project]
 name = "gb-web"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.14"              # min Python; must match CI/Docker
 dependencies = [
-    "fastapi[standard]>=0.165.0",
+    "fastapi[standard]>=0.165.0",      # app runtime deps (prod gets only these)
 ]
 
 
+# Extra deps for dev/CI, not shipped to prod: `pip install -e ".[dev]"`.
 [project.optional-dependencies]
 dev = ["pytest"]
 
 
+# pytest config: where to look for tests.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
