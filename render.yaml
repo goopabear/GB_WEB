@@ -1,7 +1,0 @@
-services:
-  - type: web
-    name: gb-web
-    runtime: python
-    plan: free
-    buildCommand: pip install uv && uv sync --frozen
-    startCommand: uv run uvicorn main:app --host 0.0.0.0 --port $PORT
